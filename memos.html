@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>모메장</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; }
+        nav{width: 10%; height: 100%; float:left; }
+        line{
+        border-left: thin solid #000;
+        height:100%;
+        left: 10%;
+        position: absolute;
+        }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        function saveMemo() {
+			var memo = document.getElementById("memo").value;
+			localStorage.setItem("memo", memo);
+			alert("메모가 추가되었습니다.");
+            location.reload();
+		}
+        function saveFolder() {
+            const folder = document.getElementById("folder").value.trim();
+            if (!folder) return;
+            localStorage.setItem("folder", folder);
+            location.reload();
+        }
+    </script>
+    <nav>
+        <ul>
+            <li>전체 메모</li>
+            <li>즐겨찾기</li>
+        </ul>
+    </nav>
+    <main>
+    기본 메모
+    <ul>
+        <script>
+            var memo = localStorage.getItem("memo");
+            if (memo) {
+                const item = document.createElement("li");
+                const link = document.createElement("a");
+                link.href = "memo.html";
+                link.textContent = memo;
+                item.appendChild(link);
+                document.currentScript.before(item);
+            }
+        </script>
+    </ul>
+    <form>
+        <input id="memo" type="text" placeholder="제목 입력">
+        <button type="button" onclick="saveMemo()">추가</button><br><br>
+    </form>
+    폴더
+    <ul>
+        <li id="savedFolder"></li>
+        <li>한신대</li>
+        <li>요리</li>
+        <li>사회</li>
+    </ul>
+    <form>
+        <input id="folder" type="text" placeholder="제목 입력">
+        <button type="button" onclick="saveFolder()">추가</button><br><br>
+    </form>
+    <a href="index.html"><</a>
+    <a href="calendar.html">></a>
+    <script>
+        document.getElementById("savedFolder").textContent = localStorage.getItem("folder") || "";
+    </script>
+    </main>
+</body>
+</html>

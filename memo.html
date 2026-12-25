@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>메모</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p id="memo-title"></p>
+    <script>
+        function saveMemo() {
+			var memo2 = document.getElementById("memo2").value;
+			localStorage.setItem("memo2", memo2);
+			alert("메모가 저장되었습니다.");
+		}
+        function loadMemo() {
+			var memo2 = localStorage.getItem("memo2");
+			if (memo2) {
+				document.getElementById("memo2").value = memo2;
+				alert("메모가 불러와졌습니다.");
+			} else {
+				alert("저장된 메모가 없습니다.");
+			}
+		}
+        document.getElementById("memo-title").textContent = localStorage.getItem("memo") || "";
+    </script>
+    <hr>
+    <button onclick="saveMemo()">저장</button>
+    <button onclick="loadMemo()">불러오기</button><br><br>
+    <textarea id="memo2" cols="30" rows="10"></textarea>
+    <hr>
+    <a href="memos.html"><</a>
+
+</body>
+</html>

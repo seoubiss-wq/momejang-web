@@ -1,0 +1,7 @@
+body { max-width: 900px; margin: 32px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.6; color: #25364a; }
+table { border-collapse: collapse; }
+th, td { padding: 6px 12px; }
+input, textarea, button { font: inherit; }
+button, a { cursor: pointer; }
+a { color: #2459a5; }
+nav { float: none !important; width: auto !important; height: auto !important; }
